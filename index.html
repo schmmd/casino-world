@@ -1,0 +1,285 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casino World 2.6</title>
+<style>
+  :root{--face:#c0c0c0;--hi:#fff;--sh:#808080;--dk:#000}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#008080;font:12px "MS Sans Serif",Tahoma,Verdana,sans-serif;
+       display:flex;align-items:center;justify-content:center;padding:12px}
+  .window{background:var(--face);border:2px outset var(--face);width:min(560px,100%);box-shadow:2px 2px 0 rgba(0,0,0,.35)}
+  .titlebar{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;padding:3px 5px;
+            display:flex;justify-content:space-between;align-items:center}
+  .titlebar span:last-child{font-family:Marlett,monospace;letter-spacing:2px}
+  .client{padding:14px}
+  .screen{display:none}.screen.on{display:block}
+  h1,h2{font-family:"Times New Roman",Times,serif;margin:0 0 8px;text-align:center;font-weight:normal}
+  h1{font-size:40px}h2{font-size:26px}
+  .serif{font-family:"Times New Roman",Times,serif;font-size:16px}
+  button{font:inherit;background:var(--face);border:2px outset var(--face);padding:4px 10px;min-width:96px;cursor:pointer}
+  button:active:not(:disabled){border-style:inset}
+  button:disabled{color:var(--sh);text-shadow:1px 1px 0 var(--hi);cursor:default}
+  .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+  .sunken{border:2px inset var(--face);background:#fff;padding:8px}
+  .status{display:flex;justify-content:space-between;gap:8px;border:2px inset var(--face);padding:6px;margin-bottom:10px}
+  .reels{display:flex;gap:10px;justify-content:center;margin:14px 0}
+  .reel{font:bold 64px "Times New Roman",serif;background:#fff;border:2px inset var(--face);width:80px;text-align:center}
+  .money{font-family:"Times New Roman",serif;font-size:22px}
+  .msg{text-align:center;min-height:22px;font-weight:bold;color:#000080;margin-top:6px}
+  table{width:100%;border-collapse:collapse;font-family:"Times New Roman",serif;font-size:15px}
+  td{padding:2px 6px}td:last-child{text-align:right}
+  .card{display:inline-block;background:#fff;border:1px solid #000;border-radius:3px;padding:6px 8px;margin:2px;
+        font:bold 20px "Times New Roman",serif;min-width:38px;text-align:center}
+  .red{color:#c00}
+  .shopitem{border:2px inset var(--face);padding:8px}
+  .shopitem b{font-family:"Times New Roman",serif;font-size:16px}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center}
+  .modal.on{display:flex}
+  input{font:inherit;border:2px inset var(--face);padding:3px;width:120px}
+  .credit{text-align:center;font-family:"Times New Roman",serif;font-size:16px}
+</style>
+
+<div class="window">
+  <div class="titlebar"><span id="caption">Casino World 2.6</span><span>_ &#9633; &#10005;</span></div>
+  <div class="client">
+
+    <div id="start" class="screen on">
+      <h1>Casino World</h1>
+      <p class="serif" style="text-align:center">By Michael D. Schmitz</p>
+      <p class="serif" style="text-align:center">Version 2.60</p>
+      <div class="row"><button onclick="newGame()">&amp;New Game</button><button onclick="loadGame()">&amp;Load Game</button></div>
+    </div>
+
+    <div id="main" class="screen">
+      <h2>Welcome!!!</h2>
+      <div class="status">
+        <span>You have <span class="money">$<b id="m-money">0</b></span></span>
+        <span>&#127968; You live in a <b id="m-house">ditch</b></span>
+        <span>&#128663; You have a <b id="m-car">(no car)</b></span>
+      </div>
+      <p class="serif" style="text-align:center">What do you want to do?</p>
+      <div class="grid">
+        <button onclick="show('slots')">&amp;Slots</button>
+        <button onclick="show('blackjack')">&amp;Black Jack</button>
+        <button onclick="show('shop')">S&amp;hop</button>
+        <button onclick="newGame()">&amp;New Game</button>
+        <button onclick="saveGame()">Save &amp;Game</button>
+        <button onclick="loadGame()">&amp;Load Game</button>
+      </div>
+    </div>
+
+    <div id="slots" class="screen">
+      <h2>Lucky Seven</h2>
+      <div class="reels"><div class="reel" id="r0">7</div><div class="reel" id="r1">7</div><div class="reel" id="r2">7</div></div>
+      <div class="credit">Credit: <b>$<span id="s-money">0</span></b> &nbsp;&mdash;&nbsp; $20 per spin</div>
+      <div class="msg" id="s-msg"></div>
+      <p class="serif" style="text-align:center">You are... <b id="s-level">Very poor</b></p>
+      <div class="row">
+        <button id="s-spin" onclick="spin()">&amp;Spin</button>
+        <button onclick="show('help')">How much money do I get for...</button>
+        <button onclick="show('main')">&amp;Main Screen</button>
+      </div>
+    </div>
+
+    <div id="help" class="screen">
+      <h2>Help!</h2>
+      <div class="sunken"><table>
+        <tr><td>0 _ _</td><td>$5</td></tr><tr><td>0 0 _</td><td>$20</td></tr><tr><td>0 0 0</td><td>$80</td></tr>
+        <tr><td>1 _ _</td><td>$50</td></tr><tr><td>1 1 _</td><td>$100</td></tr><tr><td>1 1 1</td><td>$200</td></tr>
+        <tr><td>2 2 2</td><td>$300</td></tr><tr><td>3 3 3</td><td>$350</td></tr><tr><td>4 4 4</td><td>$400</td></tr>
+        <tr><td>5 5 5</td><td>$500</td></tr><tr><td>6 6 6</td><td>$1,000</td></tr><tr><td>7 7 7</td><td>$2,000</td></tr>
+      </table></div>
+      <div class="row"><button onclick="show('slots')">Go Back</button></div>
+    </div>
+
+    <div id="shop" class="screen">
+      <h2>Buy...</h2>
+      <div class="row"><button onclick="show('cars')">&amp;Cars</button><button onclick="show('houses')">&amp;Houses</button>
+      <button onclick="show('main')">Go to &amp;Main Screen</button></div>
+    </div>
+
+    <div id="cars" class="screen">
+      <h2>Buy a...</h2>
+      <div class="status"><span>You have <span class="money">$<b id="c-money">0</b></span></span><span>You have a <b id="c-car">(no car)</b></span></div>
+      <div class="grid" id="car-list"></div>
+      <div class="row"><button onclick="show('shop')">Go to &amp;Main Menu</button></div>
+    </div>
+
+    <div id="houses" class="screen">
+      <h2>Housing</h2>
+      <div class="status"><span>You have <span class="money">$<b id="h-money">0</b></span></span><span>You live in a <b id="h-house">ditch</b></span></div>
+      <div class="grid" id="house-list"></div>
+      <div class="row"><button onclick="show('shop')">Go to &amp;Main Screen</button></div>
+    </div>
+
+    <div id="blackjack" class="screen">
+      <h2>Black Jack</h2>
+      <div class="status"><span>You have $<b id="b-money">0</b></span><span>Bet is $<b id="b-bet">0</b></span></div>
+      <div class="sunken">
+        <div>Dealer: <span id="b-dealer"></span> <b id="b-dtot"></b></div>
+        <div style="margin-top:8px">You: <span id="b-player"></span> <b id="b-ptot"></b></div>
+      </div>
+      <div class="msg" id="b-msg">Last Game: &mdash;</div>
+      <div class="row">
+        <button id="b-play" onclick="askBet()">&amp;Play BlackJack</button>
+        <button id="b-hit" onclick="hit()" disabled>&amp;Hit</button>
+        <button id="b-stay" onclick="stay()" disabled>&amp;Stay</button>
+        <button onclick="show('main')">Go to &amp;Main Screen</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="modal" id="betmodal">
+  <div class="window" style="width:320px">
+    <div class="titlebar"><span>Bet</span><span>&#10005;</span></div>
+    <div class="client">
+      <p class="serif">How many dollars do you want to bet?</p>
+      <div class="row"><input id="betinput" type="number" min="1" value="10">
+      <button onclick="placeBet()">OK</button><button onclick="closeBet()">&amp;Cancel</button></div>
+      <div class="msg" id="bet-err"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const HOUSES=[["Tiny Room",2000,"A roof, a bed, and not much else."],
+              ["Small, Cozy Cottage",5000,"Small, but it's warm and it's yours."],
+              ["Decent House",15000,"Now we're talking. Two floors."],
+              ["Enormous Mansion",30000,"Twelve bedrooms. You've made it."]];
+const CARS=[["Honda",1000],["Ford",4000],["Subaru",10000],["Cadillac",15000]];
+const SPIN_COST=20;             // ponytail: not recoverable from the binary; ~15% house edge on the payout table
+const TRIPLE=[80,200,300,350,400,500,1000,2000];
+const KEY='casinoworld';
+let S={money:100,house:-1,car:-1};
+
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const houseName=()=>S.house<0?'ditch':HOUSES[S.house][0];
+const carName=()=>S.car<0?'(no car)':CARS[S.car][0];
+
+function level(m){return m<500?'Very poor':m<5000?'Poor':m<20000?'Rich':m<50000?'Wealthy':'Filthy Rich'}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id));
+  $('caption').textContent={start:'Casino World 2.6',main:'Main Screen',slots:'Lucky Seven',help:'Help',
+    shop:'Shopping',cars:'Cars',houses:'Housing',blackjack:'BlackJack'}[id];
+  render();
+}
+
+function render(){
+  for(const i of ['m','s','c','h','b']) if($(i+'-money')) $(i+'-money').textContent=fmt(S.money);
+  $('m-house').textContent=$('h-house').textContent=houseName();
+  $('m-car').textContent=$('c-car').textContent=carName();
+  $('s-level').textContent=level(S.money);
+  $('s-spin').disabled=S.money<SPIN_COST;
+  renderShop();
+}
+
+function renderShop(){
+  $('car-list').innerHTML=CARS.map(([n,c],i)=>
+    `<div class="shopitem"><b>${n}</b><br>$${fmt(c)}<br>
+     <button onclick="buyCar(${i})" ${S.car>=i||S.money<c?'disabled':''}>
+     ${S.car>=i?'Owned':'Buy now!!!'}</button></div>`).join('');
+  $('house-list').innerHTML=HOUSES.map(([n,c,d],i)=>
+    `<div class="shopitem"><b>${n}</b><br>$${fmt(c)}<br><i>${d}</i><br>
+     <button onclick="buyHouse(${i})" ${S.house>=i||S.money<c?'disabled':''}>
+     ${S.house>=i?'Owned':'Buy now!!!'}</button></div>`).join('');
+}
+
+function buyCar(i){ if(S.money<CARS[i][1]||S.car>=i)return; S.money-=CARS[i][1]; S.car=i; render(); }
+function buyHouse(i){ if(S.money<HOUSES[i][1]||S.house>=i)return; S.money-=HOUSES[i][1]; S.house=i; render(); }
+
+/* ---- Slots: three reels of digits 0-7 ---- */
+function payout(a,b,c){
+  if(a===b&&b===c) return TRIPLE[a];
+  if(a===b) return a===0?20:a===1?100:0;
+  return a===0?5:a===1?50:0;
+}
+function spin(){
+  if(S.money<SPIN_COST) return;
+  S.money-=SPIN_COST;
+  const r=[0,1,2].map(()=>Math.floor(Math.random()*8));
+  r.forEach((v,i)=>$('r'+i).textContent=v);
+  const win=payout(...r);
+  S.money+=win;
+  $('s-msg').textContent=win?`You win $${fmt(win)}!`:'';
+  render();
+}
+
+/* ---- BlackJack ---- */
+// ponytail: infinite shoe (each card drawn independently), not a shuffled 52-card deck
+const RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const SUITS=['♠','♥','♦','♣'];
+let bet=0,player=[],dealer=[],live=false;
+
+const draw=()=>({r:RANKS[Math.floor(Math.random()*13)],s:SUITS[Math.floor(Math.random()*4)]});
+function total(h){
+  let t=0,a=0;
+  for(const c of h){ if(c.r==='A'){t+=11;a++} else t+=isNaN(c.r)?10:+c.r; }
+  while(t>21&&a){t-=10;a--}
+  return t;
+}
+const cardHTML=c=>`<span class="card${'♥♦'.includes(c.s)?' red':''}">${c.r}${c.s}</span>`;
+
+function askBet(){ $('bet-err').textContent=''; $('betmodal').classList.add('on'); $('betinput').select(); }
+function closeBet(){ $('betmodal').classList.remove('on'); }
+function placeBet(){
+  const v=Math.floor(+$('betinput').value);
+  if(!(v>0)||v>S.money){ $('bet-err').textContent='You cannot bet that.'; return; }
+  closeBet(); bet=v; deal();
+}
+function deal(){
+  player=[draw(),draw()]; dealer=[draw(),draw()]; live=true;
+  $('b-msg').textContent='';
+  if(total(player)===21) return settle();
+  paint();
+}
+function hit(){ player.push(draw()); if(total(player)>21) return settle(); paint(); }
+function stay(){ while(total(dealer)<17) dealer.push(draw()); settle(); }
+
+function settle(){
+  live=false;
+  const p=total(player),d=total(dealer),nat=p===21&&player.length===2;
+  let delta,msg;
+  if(p>21){delta=-bet;msg='Bust! You lose $'+fmt(bet)}
+  else if(nat&&!(d===21&&dealer.length===2)){delta=Math.floor(bet*1.5);msg='BLACKJACK! You win $'+fmt(delta)}
+  else if(d>21){delta=bet;msg='Dealer busts! You win $'+fmt(bet)}
+  else if(p>d){delta=bet;msg='You win $'+fmt(bet)}
+  else if(p<d){delta=-bet;msg='You lose $'+fmt(bet)}
+  else {delta=0;msg='Push.'}
+  S.money+=delta;
+  paint(); render();
+  $('b-msg').textContent='Last Game: '+msg;
+}
+
+function paint(){
+  const hide=live;
+  $('b-bet').textContent=fmt(bet);
+  $('b-player').innerHTML=player.map(cardHTML).join('');
+  $('b-ptot').textContent=player.length?total(player):'';
+  $('b-dealer').innerHTML=hide?cardHTML(dealer[0])+'<span class="card">?</span>':dealer.map(cardHTML).join('');
+  $('b-dtot').textContent=hide?'':(dealer.length?total(dealer):'');
+  $('b-hit').disabled=$('b-stay').disabled=!live;
+  $('b-play').disabled=live;
+}
+
+/* ---- Game state ---- */
+function newGame(){ S={money:100,house:-1,car:-1}; player=dealer=[];live=false;bet=0;paint(); show('main'); }
+function saveGame(){ localStorage.setItem(KEY,JSON.stringify(S)); alert('Game saved.'); }
+function loadGame(){
+  const raw=localStorage.getItem(KEY);
+  if(!raw){ alert('No saved game found.'); return; }
+  S=JSON.parse(raw); paint(); show('main');
+}
+
+paint(); render();
+
+/* ---- self-check ---- */
+console.assert(payout(7,7,7)===2000&&payout(0,0,0)===80,'triples');
+console.assert(payout(1,1,5)===100&&payout(0,0,5)===20&&payout(2,2,5)===0,'pairs');
+console.assert(payout(1,4,9)===50&&payout(0,4,9)===5&&payout(3,4,9)===0,'singles');
+console.assert(total([{r:'A'},{r:'K'}])===21&&total([{r:'A'},{r:'A'},{r:'9'}])===21,'aces soften');
+</script>
