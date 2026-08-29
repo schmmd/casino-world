@@ -48,7 +48,7 @@
       <h1>Casino World</h1>
       <p class="serif" style="text-align:center">By Michael D. Schmitz</p>
       <p class="serif" style="text-align:center">Version 2.60</p>
-      <div class="row"><button onclick="newGame()">&amp;New Game</button><button onclick="loadGame()">&amp;Load Game</button></div>
+      <div class="row"><button onclick="newGame()">New Game</button><button onclick="loadGame()">Load Game</button></div>
     </div>
 
     <div id="main" class="screen">
@@ -60,12 +60,12 @@
       </div>
       <p class="serif" style="text-align:center">What do you want to do?</p>
       <div class="grid">
-        <button onclick="show('slots')">&amp;Slots</button>
-        <button onclick="show('blackjack')">&amp;Black Jack</button>
-        <button onclick="show('shop')">S&amp;hop</button>
-        <button onclick="newGame()">&amp;New Game</button>
-        <button onclick="saveGame()">Save &amp;Game</button>
-        <button onclick="loadGame()">&amp;Load Game</button>
+        <button onclick="show('slots')">Slots</button>
+        <button onclick="show('blackjack')">Black Jack</button>
+        <button onclick="show('shop')">Shop</button>
+        <button onclick="newGame()">New Game</button>
+        <button onclick="saveGame()">Save Game</button>
+        <button onclick="loadGame()">Load Game</button>
       </div>
     </div>
 
@@ -76,9 +76,9 @@
       <div class="msg" id="s-msg"></div>
       <p class="serif" style="text-align:center">You are... <b id="s-level">Very poor</b></p>
       <div class="row">
-        <button id="s-spin" onclick="spin()">&amp;Spin</button>
+        <button id="s-spin" onclick="spin()">Spin</button>
         <button onclick="show('help')">How much money do I get for...</button>
-        <button onclick="show('main')">&amp;Main Screen</button>
+        <button onclick="show('main')">Main Screen</button>
       </div>
     </div>
 
@@ -95,22 +95,22 @@
 
     <div id="shop" class="screen">
       <h2>Buy...</h2>
-      <div class="row"><button onclick="show('cars')">&amp;Cars</button><button onclick="show('houses')">&amp;Houses</button>
-      <button onclick="show('main')">Go to &amp;Main Screen</button></div>
+      <div class="row"><button onclick="show('cars')">Cars</button><button onclick="show('houses')">Houses</button>
+      <button onclick="show('main')">Go to Main Screen</button></div>
     </div>
 
     <div id="cars" class="screen">
       <h2>Buy a...</h2>
       <div class="status"><span>You have <span class="money">$<b id="c-money">0</b></span></span><span>You have a <b id="c-car">(no car)</b></span></div>
       <div class="grid" id="car-list"></div>
-      <div class="row"><button onclick="show('shop')">Go to &amp;Main Menu</button></div>
+      <div class="row"><button onclick="show('shop')">Go to Main Menu</button></div>
     </div>
 
     <div id="houses" class="screen">
       <h2>Housing</h2>
       <div class="status"><span>You have <span class="money">$<b id="h-money">0</b></span></span><span>You live in a <b id="h-house">ditch</b></span></div>
       <div class="grid" id="house-list"></div>
-      <div class="row"><button onclick="show('shop')">Go to &amp;Main Screen</button></div>
+      <div class="row"><button onclick="show('shop')">Go to Main Screen</button></div>
     </div>
 
     <div id="blackjack" class="screen">
@@ -122,10 +122,10 @@
       </div>
       <div class="msg" id="b-msg">Last Game: &mdash;</div>
       <div class="row">
-        <button id="b-play" onclick="askBet()">&amp;Play BlackJack</button>
-        <button id="b-hit" onclick="hit()" disabled>&amp;Hit</button>
-        <button id="b-stay" onclick="stay()" disabled>&amp;Stay</button>
-        <button onclick="show('main')">Go to &amp;Main Screen</button>
+        <button id="b-play" onclick="askBet()">Play BlackJack</button>
+        <button id="b-hit" onclick="hit()" disabled>Hit</button>
+        <button id="b-stay" onclick="stay()" disabled>Stay</button>
+        <button onclick="show('main')">Go to Main Screen</button>
       </div>
     </div>
 
@@ -138,7 +138,7 @@
     <div class="client">
       <p class="serif">How many dollars do you want to bet?</p>
       <div class="row"><input id="betinput" type="number" min="1" value="10">
-      <button onclick="placeBet()">OK</button><button onclick="closeBet()">&amp;Cancel</button></div>
+      <button onclick="placeBet()">OK</button><button onclick="closeBet()">Cancel</button></div>
       <div class="msg" id="bet-err"></div>
     </div>
   </div>
