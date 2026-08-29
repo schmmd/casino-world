@@ -6,5 +6,5 @@ payouts and captions were recovered from the resource strings in `casino260 (1).
 Single static file — open `index.html`, or push to `main` and GitHub Actions deploys it
 to Pages (enable **Settings → Pages → Source: GitHub Actions** once).
 
-Not recoverable from the binary, so chosen: starting bankroll ($100), slot spin cost ($20),
+Not recoverable from the binary, so chosen: starting bankroll ($100), slot spin cost ($10),
 wealth-level thresholds, blackjack payouts.
